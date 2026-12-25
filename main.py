@@ -1,13 +1,17 @@
 import os
 
-LINE = "Sorry I'm late: my alarm did go off, but it used the snooze button as a character witness and the court believed it."
+LINE = (
+    "Sorry I'm late \u2014 my alarm snoozed itself, then testified "
+    "I was the one who pressed it."
+)
+
 
 def main():
-    out = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, 'entry.txt'), 'w', encoding='utf-8') as f:
-        f.write(LINE)
-    print(LINE)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
