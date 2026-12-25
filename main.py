@@ -1,16 +1,18 @@
-import os
+"""The Snooze Witness: one-line excuse for being late to work."""
 
 LINE = (
-    "Sorry I'm late \u2014 my alarm snoozed itself, then testified "
-    "I was the one who pressed it."
+    "My alarm clock finally told the truth: it was tired too, so we snoozed "
+    "together and I arrived as its witness, not its victim."
 )
 
 
-def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def main() -> None:
+    try:
+        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+            f.write(LINE)
+    except OSError:
+        with open("entry.txt", "w", encoding="utf-8") as f:
+            f.write(LINE)
 
 
 if __name__ == "__main__":
